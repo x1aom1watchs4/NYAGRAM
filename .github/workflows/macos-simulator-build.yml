@@ -1,0 +1,82 @@
+name: NYAGRAM macOS Simulator Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-build:
+    name: Generate project and compile iOS Simulator target
+    runs-on: macos-14
+    steps:
+      - name: Check out NYAGRAM with Telegram submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Require app-specific Telegram credentials
+        env:
+          API_ID: ${{ secrets.NYAGRAM_API_ID }}
+          API_HASH: ${{ secrets.NYAGRAM_API_HASH }}
+          TEAM_ID: ${{ secrets.NYAGRAM_TEAM_ID }}
+        run: |
+          test -n "$API_ID" || { echo "::error::Add repository secret NYAGRAM_API_ID"; exit 1; }
+          test -n "$API_HASH" || { echo "::error::Add repository secret NYAGRAM_API_HASH"; exit 1; }
+          test -n "$TEAM_ID" || { echo "::error::Add repository secret NYAGRAM_TEAM_ID"; exit 1; }
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply NYAGRAM Mint UI patches
+        run: python3 .github/scripts/apply_nyagram_theme.py
+
+      - name: Create private build configuration
+        env:
+          API_ID: ${{ secrets.NYAGRAM_API_ID }}
+          API_HASH: ${{ secrets.NYAGRAM_API_HASH }}
+          TEAM_ID: ${{ secrets.NYAGRAM_TEAM_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = {
+              "bundle_id": "org.nyagram.ios",
+              "api_id": os.environ["API_ID"],
+              "api_hash": os.environ["API_HASH"],
+              "team_id": os.environ["TEAM_ID"],
+              "is_internal_build": "true",
+              "is_appstore_build": "false",
+              "appstore_id": "0",
+              "app_specific_url_scheme": "nyagram",
+              "premium_iap_product_id": "",
+              "enable_siri": False,
+              "enable_icloud": False
+          }
+          Path("nyagram-ci-configuration.json").write_text(
+              json.dumps(config, indent=2), encoding="utf-8"
+          )
+          PY
+
+      - name: Generate Xcode project
+        run: |
+          python3 build-system/Make/Make.py --overrideXcodeVersion \
+            --cacheDir="$HOME/nyagram-bazel-cache" generateProject \
+            --configurationPath=nyagram-ci-configuration.json \
+            --disableProvisioningProfiles
+
+      - name: Compile arm64 iOS Simulator target
+        run: |
+          python3 build-system/Make/Make.py --overrideXcodeVersion \
+            --cacheDir="$HOME/nyagram-bazel-cache" build \
+            --configurationPath=nyagram-ci-configuration.json \
+            --configuration=debug_sim_arm64 \
+            --disableProvisioningProfiles
+
+      - name: Remove temporary credentials
+        if: always()
+        run: rm -f nyagram-ci-configuration.json
