@@ -53,3 +53,18 @@ These workflows do **not** yet compile the app or produce an IPA. The upstream p
 ## API configuration
 
 A separate Telegram API ID and hash are required for an independently configured client. Do not commit credentials, signing certificates, provisioning profiles, or private keys. Use repository secrets for CI-only credentials.
+
+
+## macOS Simulator build workflow
+
+The manual **NYAGRAM macOS Simulator Build** workflow generates the upstream Xcode project and compiles the `debug_sim_arm64` iOS Simulator configuration on a macOS runner. It is a compile check, not an IPA export and not a device-installation test.
+
+Before running it, add these repository Actions secrets:
+
+- `NYAGRAM_API_ID` — an API ID created for this unofficial NYAGRAM client.
+- `NYAGRAM_API_HASH` — the matching API hash.
+- `NYAGRAM_TEAM_ID` — the Apple Developer Team ID used by the upstream build configuration.
+
+Run it from **Actions → NYAGRAM macOS Simulator Build → Run workflow**. The workflow writes credentials only to a temporary configuration file and removes that file at the end of the job. Do not commit API credentials or signing material.
+
+An installable iPhone 7 IPA is a separate milestone: it requires a device-compatible arm64 release build, Apple distribution signing/provisioning, and a real-device test. The simulator workflow does not claim those steps are complete.
