@@ -56,7 +56,7 @@ jobs:
               "bundle_id": "org.nyagram.ios",
               "api_id": "0",
               "api_hash": "00000000000000000000000000000000",
-              "team_id": "",
+              "team_id": "ABCDE12345",
               "is_internal_build": "true",
               "is_appstore_build": "false",
               "appstore_id": "0",
