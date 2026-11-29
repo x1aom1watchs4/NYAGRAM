@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8f6e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>NYAGRAM — демо</title>
+<style>
+:root{color-scheme:light;--mint:#bcebd5;--mint-dark:#248a68;--ink:#17231f;--muted:#75817b;--line:#e7eee9;--paper:#fff;--bg:#f3f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 32px #1a493014}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:linear-gradient(135deg,#dff8eb,#c5efdb);position:sticky;top:0;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--mint-dark)}.demo{font-size:10px;font-weight:700;letter-spacing:.8px;color:#22694f;background:#ffffffa8;padding:6px 9px;border-radius:20px}
+.search{margin-top:13px;width:100%;border:0;border-radius:13px;background:#ffffffc9;padding:12px 14px;font:inherit;outline:none}
+main{flex:1;padding-bottom:76px}.section{padding:16px 18px 8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px}
+.chat{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:13px 18px;font:inherit;cursor:pointer}
+.avatar{width:49px;height:49px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:700;color:#205d47;background:linear-gradient(140deg,#dff8eb,#a9dfc5)}
+.info{min-width:0;flex:1}.name-line,.preview-line{display:flex;justify-content:space-between;gap:8px}.name{font-weight:700}.time,.preview{font-size:12px;color:var(--muted)}.preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.unread{font-size:10px;background:#56b58c;color:white;border-radius:20px;padding:3px 7px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:flex;justify-content:space-around;background:#ffffffed;border-top:1px solid var(--line);padding:10px 6px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
+nav button{border:0;background:none;color:var(--muted);font:12px inherit;display:grid;gap:4px;justify-items:center;min-width:70px}nav button.active{color:var(--mint-dark);font-weight:700}nav b{font-size:19px;font-weight:500}
+.view{display:none}.view.active{display:block}
+.chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.back{border:0;background:none;font-size:23px;color:var(--mint-dark);padding:4px 8px 4px 0}.chat-title{font-weight:750}.online{font-size:11px;color:var(--mint-dark);margin-top:3px}
+.messages{padding:18px 14px;display:flex;flex-direction:column;gap:10px;min-height:380px;background:linear-gradient(#f8fcf9,#f2f8f4)}
+.bubble{max-width:82%;padding:10px 13px;border-radius:16px;background:#fff;box-shadow:0 1px 3px #183d2610;line-height:1.35}.bubble.mine{align-self:flex-end;background:#d9f4e5;border-bottom-right-radius:5px}.bubble.theirs{align-self:flex-start;border-bottom-left-radius:5px}.stamp{font-size:10px;color:#809188;text-align:right;margin-top:5px}
+.composer{display:flex;gap:8px;padding:12px;background:white;border-top:1px solid var(--line);position:sticky;bottom:66px}.composer input{flex:1;min-width:0;border:0;background:#f2f7f4;border-radius:22px;padding:12px 14px;font:inherit;outline:none}.send{border:0;border-radius:50%;width:43px;background:var(--mint-dark);color:#fff;font-size:18px}
+.notice{margin:18px;padding:13px 14px;border:1px solid #dcefe4;border-radius:14px;background:#f6fcf8;color:#557064;font-size:12px;line-height:1.45}
+.empty{padding:40px 24px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header id="mainHeader"><div class="top"><div class="brand">NYA<span>GRAM</span></div><div class="demo">DEMO MODE</div></div><input id="search" class="search" placeholder="Поиск чатов" autocomplete="off"></header>
+<main>
+<section id="chatsView" class="view active"><div class="section">СООБЩЕНИЯ</div><div id="chatList">
+<button class="chat" data-chat="mira"><div class="avatar">М</div><div class="info"><div class="name-line"><span class="name">Мира</span><span class="time">12:42</span></div><div class="preview-line"><span class="preview">Отправила тебе фото 🌿</span><span class="unread">2</span></div></div></button>
+<button class="chat" data-chat="design"><div class="avatar" style="background:linear-gradient(140deg,#f9e8d5,#eec8a8);color:#805533">Д</div><div class="info"><div class="name-line"><span class="name">Дизайн-команда</span><span class="time">11:18</span></div><div class="preview">Макет выглядит отлично!</div></div></button>
+<button class="chat" data-chat="alex"><div class="avatar" style="background:linear-gradient(140deg,#e9e4ff,#c8c0f1);color:#554b91">А</div><div class="info"><div class="name-line"><span class="name">Алекс</span><span class="time">Вчера</span></div><div class="preview">Увидимся завтра 👋</div></div></button>
+<button class="chat" data-chat="notes"><div class="avatar" style="background:linear-gradient(140deg,#fff1bf,#f4d978);color:#826a19">З</div><div class="info"><div class="name-line"><span class="name">Избранное</span><span class="time">Пн</span></div><div class="preview">Твои заметки и сохранённое</div></div></button>
+</div><div class="notice">Это демонстрационный интерфейс NYAGRAM. Сообщения здесь локальные: аккаунт Telegram не подключён, данные никуда не отправляются.</div></section>
+<section id="chatView" class="view"><div class="chat-head"><button class="back" id="back">‹</button><div class="avatar" id="chatAvatar">М</div><div><div class="chat-title" id="chatName">Мира</div><div class="online">демо-переписка</div></div></div><div class="messages" id="messages"></div><form class="composer" id="composer"><input id="messageInput" placeholder="Сообщение..." maxlength="500" autocomplete="off"><button class="send" aria-label="Отправить">➤</button></form></section>
+<section id="contactsView" class="view"><div class="section">КОНТАКТЫ</div><div class="empty">Контакты появятся здесь в полной версии.</div></section>
+<section id="settingsView" class="view"><div class="section">НАСТРОЙКИ</div><div class="notice">NYAGRAM · Mint UI<br>Версия демонстрации 0.1<br><br>Это макет интерфейса, а не официальный клиент Telegram.</div></section>
+</main>
+<nav><button class="active" data-tab="chatsView"><b>▤</b>Чаты</button><button data-tab="contactsView"><b>♙</b>Контакты</button><button data-tab="settingsView"><b>⚙</b>Настройки</button></nav>
+</div>
+<script>
+const chats={mira:{name:"Мира",avatar:"М",messages:[["theirs","Привет! Как тебе новый дизайн?"],["mine","Очень нравится, особенно мятная тема 🌱"],["theirs","Отправила тебе фото 🌿"]] },design:{name:"Дизайн-команда",avatar:"Д",messages:[["theirs","Макет выглядит отлично!"],["mine","Спасибо! Ещё немного поправлю детали."]]},alex:{name:"Алекс",avatar:"А",messages:[["theirs","Увидимся завтра 👋"],["mine","Договорились!"]] },notes:{name:"Избранное",avatar:"З",messages:[["theirs","Твои заметки и сохранённое"]] }};
+let current="mira";
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");$("mainHeader").style.display=id==="chatsView"?"block":"none";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
+function draw(){const c=chats[current];$("chatName").textContent=c.name;$("chatAvatar").textContent=c.avatar;$("messages").innerHTML="";c.messages.forEach(([kind,txt])=>{const el=document.createElement("div");el.className="bubble "+kind;el.textContent=txt;const time=document.createElement("div");time.className="stamp";time.textContent="сейчас";el.append(time);$("messages").append(el)});$("messages").scrollTop=$("messages").scrollHeight;}
+document.querySelectorAll(".chat").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.chat;draw();show("chatView")}));
+$("back").onclick=()=>show("chatsView");
+$("composer").addEventListener("submit",e=>{e.preventDefault();const val=$("messageInput").value.trim();if(!val)return;chats[current].messages.push(["mine",val]);$("messageInput").value="";draw()});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+$("search").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("ru");document.querySelectorAll(".chat").forEach(b=>b.style.display=b.innerText.toLocaleLowerCase("ru").includes(q)?"flex":"none")});
+</script>
+</body></html>
