@@ -70,20 +70,6 @@ jobs:
           )
           PY
 
-      - name: Pass simulator provisioning setting to Bazel project generation
-        working-directory: upstream/Telegram-iOS
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("build-system/Make/ProjectGeneration.py")
-          source = path.read_text(encoding="utf-8")
-          old = "    if target_name == 'Telegram':\\n        if disable_extensions:\\n            bazel_generate_arguments += ['--//{}:disableExtensions'.format(app_target)]\\n        bazel_generate_arguments += ['--//{}:disableStripping'.format(app_target)]\\n"
-          new = "    if target_name == 'Telegram':\\n        if disable_extensions:\\n            bazel_generate_arguments += ['--//{}:disableExtensions'.format(app_target)]\\n        if disable_provisioning_profiles:\\n            bazel_generate_arguments += ['--//{}:disableProvisioningProfiles'.format(app_target)]\\n        bazel_generate_arguments += ['--//{}:disableStripping'.format(app_target)]\\n"
-          if old not in source:
-              raise SystemExit("Could not locate expected Bazel project-generation argument block")
-          path.write_text(source.replace(old, new, 1), encoding="utf-8")
-          PY
-
       - name: Generate Xcode project
         working-directory: upstream/Telegram-iOS
         run: |
