@@ -1,0 +1,31 @@
+{
+  "product": {
+    "name": "NYAGRAM",
+    "displayName": "NYAGRAM",
+    "bundleIdentifier": "org.nyagram.ios"
+  },
+  "platform": {
+    "family": "iOS",
+    "minimumDeploymentTarget": "15.0",
+    "deviceGoal": "iPhone 7",
+    "verified": false
+  },
+  "design": {
+    "inspiration": "Material You",
+    "accent": "mint",
+    "navigation": "bottom",
+    "supportsLightAppearance": true,
+    "supportsDarkAppearance": true,
+    "colors": {
+      "primary": "#087C6D",
+      "secondary": "#A8DCCF",
+      "background": "#F4FAF7",
+      "surface": "#FFFFFF",
+      "darkBackground": "#101F1B"
+    }
+  },
+  "upstream": {
+    "repository": "https://github.com/TelegramMessenger/Telegram-iOS",
+    "integrated": false
+  }
+}
