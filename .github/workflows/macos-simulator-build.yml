@@ -83,6 +83,7 @@ jobs:
         run: |
           python3 build-system/Make/Make.py --overrideXcodeVersion \
             build \
+            --buildNumber=1 \
             --configurationPath=../../nyagram-ci-configuration.json \
             --configuration=debug_sim_arm64 \
             --xcodeManagedCodesigning \
