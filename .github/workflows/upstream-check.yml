@@ -20,7 +20,7 @@ jobs:
           submodules: recursive
           fetch-depth: 1
 
-      - name: Apply NYAGRAM Mint appearance to chat list
+      - name: Apply NYAGRAM Mint appearance to chat list and bottom navigation
         run: python3 .github/scripts/apply_nyagram_theme.py
 
       - name: Verify upstream source, UI patch, and iOS deployment target
@@ -33,6 +33,7 @@ jobs:
           build_file = root / "Telegram/BUILD"
           readme = root / "README.md"
           chat_list = root / "submodules/ChatListUI/Sources/ChatListController.swift"
+          tab_bar = root / "submodules/TelegramUI/Components/TabBarComponent/Sources/TabBarComponent.swift"
 
           if not build_file.is_file():
               raise SystemExit("Telegram upstream source is missing. Check the submodule pointer.")
@@ -53,8 +54,10 @@ jobs:
               raise SystemExit("Upstream compilation guide is missing.")
           if not chat_list.is_file() or "// NYAGRAM: Material You Mint appearance" not in chat_list.read_text(encoding="utf-8"):
               raise SystemExit("NYAGRAM chat-list appearance patch was not applied.")
+          if not tab_bar.is_file() or "// NYAGRAM: Mint bottom navigation colors" not in tab_bar.read_text(encoding="utf-8"):
+              raise SystemExit("NYAGRAM bottom-navigation color patch was not applied.")
 
-          print("Telegram source, Mint chat-list patch, and iOS 15 target checks passed.")
+          print("Telegram source, Mint chat-list and bottom-navigation patches, and iOS 15 target checks passed.")
           print("This workflow does not compile the app or produce an IPA.")
           PY
 
