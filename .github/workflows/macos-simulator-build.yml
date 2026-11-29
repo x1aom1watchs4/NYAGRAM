@@ -86,8 +86,7 @@ jobs:
             --buildNumber=1 \
             --configurationPath=../../nyagram-ci-configuration.json \
             --configuration=debug_sim_arm64 \
-            --xcodeManagedCodesigning \
-            --disableProvisioningProfiles
+            --xcodeManagedCodesigning
 
       - name: Remove temporary build configuration
         if: always()
