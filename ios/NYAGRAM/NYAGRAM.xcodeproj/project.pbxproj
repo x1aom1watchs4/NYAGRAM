@@ -120,7 +120,7 @@
             buildSettings = {
                 PRODUCT_NAME = NYAGRAM;
                 PRODUCT_BUNDLE_IDENTIFIER = org.nyagram.ios;
-                INFOPLIST_FILE = NYAGRAM/Info.plist;
+                INFOPLIST_FILE = Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 15.0;
                 SDKROOT = iphoneos;
                 SWIFT_VERSION = 5.0;
@@ -137,7 +137,7 @@
             buildSettings = {
                 PRODUCT_NAME = NYAGRAM;
                 PRODUCT_BUNDLE_IDENTIFIER = org.nyagram.ios;
-                INFOPLIST_FILE = NYAGRAM/Info.plist;
+                INFOPLIST_FILE = Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 15.0;
                 SDKROOT = iphoneos;
                 SWIFT_VERSION = 5.0;
@@ -154,7 +154,7 @@
             buildSettings = {
                 PRODUCT_NAME = NYAGRAM;
                 PRODUCT_BUNDLE_IDENTIFIER = org.nyagram.ios;
-                INFOPLIST_FILE = NYAGRAM/Info.plist;
+                INFOPLIST_FILE = Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 15.0;
                 SDKROOT = iphoneos;
                 SWIFT_VERSION = 5.0;
