@@ -56,13 +56,15 @@ jobs:
           PY
 
       - name: Generate Xcode project
+        working-directory: upstream/Telegram-iOS
         run: |
           python3 build-system/Make/Make.py --overrideXcodeVersion \
             --cacheDir="$HOME/nyagram-bazel-cache" generateProject \
-            --configurationPath=nyagram-ci-configuration.json \
+            --configurationPath=../../nyagram-ci-configuration.json \
             --disableProvisioningProfiles
 
       - name: Compile arm64 iOS Simulator target
+        working-directory: upstream/Telegram-iOS
         run: |
           python3 build-system/Make/Make.py --overrideXcodeVersion \
             --cacheDir="$HOME/nyagram-bazel-cache" build \
