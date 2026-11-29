@@ -72,10 +72,18 @@ def main() -> None:
     selected_replacement = "tabBarSelectedItemColor(theme: component.theme) : unselectedColor"
     if selected_anchor in tab_source:
         tab_source = tab_source.replace(selected_anchor, selected_replacement, 1)
-        TAB_BAR.write_text(tab_source, encoding="utf-8")
-        print("Applied NYAGRAM selected-tab accent.")
     elif selected_replacement not in tab_source:
-        raise SystemExit("Could not locate the selected bottom-tab tint expression.")
+        raise SystemExit("Could not locate the selected bottom-tab icon tint expression.")
+
+    selected_title_anchor = "(component.isSelected && component.tintSelectedItem) ? component.theme.rootController.tabBar.selectedTextColor : unselectedColor"
+    selected_title_replacement = "(component.isSelected && component.tintSelectedItem) ? tabBarSelectedItemColor(theme: component.theme) : unselectedColor"
+    if selected_title_anchor in tab_source:
+        tab_source = tab_source.replace(selected_title_anchor, selected_title_replacement, 1)
+    elif selected_title_replacement not in tab_source:
+        raise SystemExit("Could not locate the selected bottom-tab title tint expression.")
+
+    TAB_BAR.write_text(tab_source, encoding="utf-8")
+    print("Applied NYAGRAM selected icon and title colors.")
 
 if __name__ == "__main__":
     main()
