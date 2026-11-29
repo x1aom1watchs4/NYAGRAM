@@ -14,10 +14,10 @@ An unofficial Telegram iOS client project with a Material You-inspired Mint inte
 
 - `upstream/Telegram-iOS` — pinned Git submodule pointing to the official Telegram iOS source.
 - `NYAGRAM/Design/NYAGRAMPalette.swift` — adaptive Mint color roles for UIKit.
-- `.github/scripts/apply_nyagram_theme.py` — repeatable patch for the real Telegram chat-list controller.
+- `.github/scripts/apply_nyagram_theme.py` — repeatable patches for Telegram's real chat-list controller and bottom tab component.
 - `config/nyagram.json` — product and design metadata.
 - `.github/workflows/ci.yml` — validates project metadata.
-- `.github/workflows/upstream-check.yml` — checks out upstream, applies the chat-list patch, and verifies the iOS deployment target.
+- `.github/workflows/upstream-check.yml` — checks out upstream, applies the chat-list and bottom-navigation patches, and verifies the iOS deployment target.
 
 Clone with submodules enabled:
 
@@ -33,13 +33,13 @@ git submodule update --init --recursive
 
 ## Current UI integration
 
-The upstream Telegram `ChatListController` is patched by the CI workflow in its checkout workspace. The patch applies NYAGRAM's adaptive Mint accent and background colors to the chat-list controller, its display node, and the UIKit tab bar tint. It is intentionally small and fails rather than silently editing an unexpected upstream source layout.
+The upstream Telegram `ChatListController` and `TabBarComponent` are patched by the CI workflow in its checkout workspace. The chat-list patch applies adaptive Mint accent and background colors to the controller and display node. The bottom-tab patch changes selected and unselected tab icon/label colors to Mint tonal roles. Both patches fail rather than silently editing an unexpected upstream source layout.
 
-The separate `NYAGRAMPalette.swift` file documents the design color roles. The current patch is an initial integration step, not a complete Material You redesign: Telegram's component-level theme, chat rows, icons, and a custom bottom navigation bar still need dedicated work.
+The separate `NYAGRAMPalette.swift` file documents the design color roles. This is an initial visual integration, not a complete Material You redesign: chat-row surfaces, message screens, dialogs, and the rest of Telegram's component-level theme still need dedicated work. Telegram already supplies its own bottom tab component; NYAGRAM is recoloring that component rather than replacing its navigation behavior.
 
 ## Build status
 
-The upstream source is pinned as a Git submodule so its history and license notices remain intact. GitHub Actions currently validates metadata, checks the upstream minimum iOS version, and applies/verifies the chat-list appearance patch in the CI workspace.
+The upstream source is pinned as a Git submodule so its history and license notices remain intact. GitHub Actions currently validates metadata, checks the upstream minimum iOS version, and applies/verifies the chat-list and bottom-navigation appearance patches in the CI workspace.
 
 These workflows do **not** yet compile the app or produce an IPA. The upstream project uses Bazel through `build-system/Make/Make.py`, along with its own dependencies and configuration. An IPA workflow still needs a verified build configuration, distinct app identity, API credentials, and appropriate signing setup. iPhone 7 installation and runtime behavior must be tested separately.
 
