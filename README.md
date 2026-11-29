@@ -39,9 +39,21 @@ The separate `NYAGRAMPalette.swift` file documents the design color roles. This 
 
 ## Build status
 
-The upstream source is pinned as a Git submodule so its history and license notices remain intact. GitHub Actions currently validates metadata, checks the upstream minimum iOS version, and applies/verifies the chat-list and bottom-navigation appearance patches in the CI workspace.
+The upstream source is pinned as a Git submodule so its history and license notices remain intact. GitHub Actions validates metadata, checks the upstream minimum iOS version, applies/verifies the chat-list and bottom-navigation appearance patches, and provides a manual simulator compile workflow.
 
-These workflows do **not** yet compile the app or produce an IPA. The upstream project uses Bazel through `build-system/Make/Make.py`, along with its own dependencies and configuration. An IPA workflow still needs a verified build configuration, distinct app identity, API credentials, and appropriate signing setup. iPhone 7 installation and runtime behavior must be tested separately.
+These workflows do **not** yet produce an installable IPA. The upstream project uses Bazel through `build-system/Make/Make.py`. iPhone 7 installation and runtime behavior must be tested separately.
+
+## API configuration and credentials
+
+Telegram's iOS compilation guide asks third-party developers to obtain their **own** API ID through [my.telegram.org/apps](https://my.telegram.org/apps). NYAGRAM must not ship using API credentials copied from AyuGram, Telegram, or another independent client. AyuGram4A is an Android project; its documented Android API values are not NYAGRAM's registered iOS app identity.
+
+The simulator workflow deliberately uses dummy API values and an empty Team ID only to compile source code. Those placeholders do not provide Telegram connectivity and must never be used in a runnable release. No API credentials or Apple signing secrets are needed for this simulator-only check.
+
+For a functional NYAGRAM build, configure the app with NYAGRAM's own Telegram API ID/hash. Device distribution is a separate step and requires the appropriate Apple signing and provisioning setup. Do not commit credentials, signing certificates, provisioning profiles, or private keys.
+
+## macOS Simulator build workflow
+
+Run **Actions → NYAGRAM macOS Simulator Build → Run workflow**. The workflow generates the upstream Xcode project and compiles the `debug_sim_arm64` iOS Simulator target on a macOS runner. It is a compile check only: it does not log in to Telegram, create an IPA, or test installation on an iPhone.
 
 ## Upstream and licensing
 
@@ -49,22 +61,3 @@ These workflows do **not** yet compile the app or produce an IPA. The upstream p
 - Follow the upstream repository's compilation guidance and security requirements.
 - Preserve copyright and license notices. Publish corresponding source code and comply with the applicable GPL license when distributing modified builds.
 - NYAGRAM is unofficial and is not affiliated with Telegram. Use NYAGRAM's own name and branding.
-
-## API configuration
-
-A separate Telegram API ID and hash are required for an independently configured client. Do not commit credentials, signing certificates, provisioning profiles, or private keys. Use repository secrets for CI-only credentials.
-
-
-## macOS Simulator build workflow
-
-The manual **NYAGRAM macOS Simulator Build** workflow generates the upstream Xcode project and compiles the `debug_sim_arm64` iOS Simulator configuration on a macOS runner. It is a compile check, not an IPA export and not a device-installation test.
-
-Before running it, add these repository Actions secrets:
-
-- `NYAGRAM_API_ID` — an API ID created for this unofficial NYAGRAM client.
-- `NYAGRAM_API_HASH` — the matching API hash.
-- `NYAGRAM_TEAM_ID` — the Apple Developer Team ID used by the upstream build configuration.
-
-Run it from **Actions → NYAGRAM macOS Simulator Build → Run workflow**. The workflow writes credentials only to a temporary configuration file and removes that file at the end of the job. Do not commit API credentials or signing material.
-
-An installable iPhone 7 IPA is a separate milestone: it requires a device-compatible arm64 release build, Apple distribution signing/provisioning, and a real-device test. The simulator workflow does not claim those steps are complete.
