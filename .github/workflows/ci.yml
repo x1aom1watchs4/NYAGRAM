@@ -1,0 +1,42 @@
+name: NYAGRAM CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project-config:
+    name: Validate project configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate NYAGRAM metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("config/nyagram.json")
+          config = json.loads(path.read_text(encoding="utf-8"))
+
+          assert config["product"]["name"] == "NYAGRAM"
+          assert config["design"]["accent"] == "mint"
+          assert config["design"]["navigation"] == "bottom"
+          assert config["platform"]["minimumDeploymentTarget"] == "15.0"
+          assert config["upstream"]["integrated"] is False
+
+          print("NYAGRAM metadata is valid.")
+          print("Note: this workflow validates configuration only; it does not build an IPA.")
+          PY
