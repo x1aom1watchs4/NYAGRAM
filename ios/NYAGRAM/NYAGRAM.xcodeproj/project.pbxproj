@@ -26,7 +26,6 @@
         A10000000000000000000003 = {
             isa = PBXGroup;
             children = (A10000000000000000000005, A10000000000000000000006);
-            path = NYAGRAM;
             sourceTree = "<group>";
         };
         A10000000000000000000004 = {
@@ -104,7 +103,7 @@
             buildSettings = {
                 PRODUCT_NAME = NYAGRAM;
                 PRODUCT_BUNDLE_IDENTIFIER = org.nyagram.ios;
-                INFOPLIST_FILE = NYAGRAM/Info.plist;
+                INFOPLIST_FILE = Info.plist;
                 IPHONEOS_DEPLOYMENT_TARGET = 15.0;
                 SDKROOT = iphoneos;
                 SWIFT_VERSION = 5.0;
