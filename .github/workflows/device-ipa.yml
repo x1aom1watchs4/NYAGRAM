@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild \
-            -project ios/NYAGRAM.xcodeproj \
+            -project ios/NYAGRAM/NYAGRAM.xcodeproj \
             -scheme NYAGRAM \
             -configuration Release \
             -sdk iphoneos \
