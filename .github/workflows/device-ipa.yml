@@ -1,0 +1,59 @@
+name: NYAGRAM Device IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/device-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned arm64 iOS IPA for TrollStore
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build for physical iOS devices
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ios/NYAGRAM.xcodeproj \
+            -scheme NYAGRAM \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build-device.log
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP="build/DerivedData/Build/Products/Release-iphoneos/NYAGRAM.app"
+          test -d "$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/NYAGRAM.app
+          cd build/ipa
+          zip -qry NYAGRAM-iOS15-arm64.ipa Payload
+          unzip -l NYAGRAM-iOS15-arm64.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NYAGRAM-iOS15-arm64-IPA
+          path: build/ipa/NYAGRAM-iOS15-arm64.ipa
+          if-no-files-found: error
+          retention-days: 14
