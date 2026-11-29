@@ -17,16 +17,6 @@ jobs:
           submodules: recursive
           fetch-depth: 1
 
-      - name: Require app-specific Telegram credentials
-        env:
-          API_ID: ${{ secrets.NYAGRAM_API_ID }}
-          API_HASH: ${{ secrets.NYAGRAM_API_HASH }}
-          TEAM_ID: ${{ secrets.NYAGRAM_TEAM_ID }}
-        run: |
-          test -n "$API_ID" || { echo "::error::Add repository secret NYAGRAM_API_ID"; exit 1; }
-          test -n "$API_HASH" || { echo "::error::Add repository secret NYAGRAM_API_HASH"; exit 1; }
-          test -n "$TEAM_ID" || { echo "::error::Add repository secret NYAGRAM_TEAM_ID"; exit 1; }
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -35,20 +25,18 @@ jobs:
       - name: Apply NYAGRAM Mint UI patches
         run: python3 .github/scripts/apply_nyagram_theme.py
 
-      - name: Create private build configuration
-        env:
-          API_ID: ${{ secrets.NYAGRAM_API_ID }}
-          API_HASH: ${{ secrets.NYAGRAM_API_HASH }}
-          TEAM_ID: ${{ secrets.NYAGRAM_TEAM_ID }}
+      # These values are compile-only placeholders. They do not identify a usable
+      # NYAGRAM Telegram application and must never be used for a release build.
+      - name: Create simulator-only build configuration
         run: |
           python3 - <<'PY'
-          import json, os
+          import json
           from pathlib import Path
           config = {
               "bundle_id": "org.nyagram.ios",
-              "api_id": os.environ["API_ID"],
-              "api_hash": os.environ["API_HASH"],
-              "team_id": os.environ["TEAM_ID"],
+              "api_id": "0",
+              "api_hash": "00000000000000000000000000000000",
+              "team_id": "",
               "is_internal_build": "true",
               "is_appstore_build": "false",
               "appstore_id": "0",
@@ -77,6 +65,6 @@ jobs:
             --configuration=debug_sim_arm64 \
             --disableProvisioningProfiles
 
-      - name: Remove temporary credentials
+      - name: Remove temporary build configuration
         if: always()
         run: rm -f nyagram-ci-configuration.json
