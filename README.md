@@ -41,15 +41,17 @@ The separate `NYAGRAMPalette.swift` file documents the design color roles. This 
 
 The upstream source is pinned as a Git submodule so its history and license notices remain intact. GitHub Actions validates metadata, checks the upstream minimum iOS version, applies/verifies the chat-list and bottom-navigation appearance patches, and provides a manual simulator compile workflow.
 
-These workflows do **not** yet produce an installable IPA. The upstream project uses Bazel through `build-system/Make/Make.py`. iPhone 7 installation and runtime behavior must be tested separately.
+**There is currently no installable NYAGRAM IPA.** A previous device-IPA workflow packaged a separate SwiftUI/WebKit demo shell that loaded a website; it was not Telegram. That misleading workflow and its demo app source have been removed. The remaining macOS workflow compiles only the real upstream Telegram source for the iOS Simulator. It does not create an iPhone app.
+
+A genuine device build must compile the `Telegram` target from `upstream/Telegram-iOS` using NYAGRAM's real Telegram API configuration and a valid Apple development signing setup. This has not yet been completed or tested on an iPhone 7.
 
 ## API configuration and credentials
 
 Telegram's iOS compilation guide asks third-party developers to obtain their **own** API ID through [my.telegram.org/apps](https://my.telegram.org/apps). NYAGRAM must not ship using API credentials copied from AyuGram, Telegram, or another independent client. AyuGram4A is an Android project; its documented Android API values are not NYAGRAM's registered iOS app identity.
 
-The simulator workflow deliberately uses dummy API values and an empty Team ID only to compile source code. Those placeholders do not provide Telegram connectivity and must never be used in a runnable release. No API credentials or Apple signing secrets are needed for this simulator-only check.
+The simulator workflow deliberately uses dummy API values only to compile source code. Those placeholders do not provide Telegram connectivity and must never be used in a runnable app.
 
-For a functional NYAGRAM build, configure the app with NYAGRAM's own Telegram API ID/hash. Device distribution is a separate step and requires the appropriate Apple signing and provisioning setup. Do not commit credentials, signing certificates, provisioning profiles, or private keys.
+For a functional NYAGRAM build, the project owner must configure NYAGRAM's own Telegram API ID/hash and a valid Apple development signing identity/provisioning setup. Keep these values private: do not post them in chat or commit them to the repository. Never use credentials copied from another Telegram client.
 
 ## macOS Simulator build workflow
 
