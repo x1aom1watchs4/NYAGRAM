@@ -1,0 +1,57 @@
+name: NYAGRAM Upstream Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-upstream:
+    name: Verify Telegram iOS source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out NYAGRAM with upstream submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Verify upstream source and iOS deployment target
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+
+          root = Path("upstream/Telegram-iOS")
+          build_file = root / "Telegram/BUILD"
+          readme = root / "README.md"
+
+          if not build_file.is_file():
+              raise SystemExit("Telegram upstream source is missing. Check the submodule pointer.")
+
+          text = build_file.read_text(encoding="utf-8")
+          match = re.search(r'minimum_os_version\s*=\s*"([^"]+)"', text)
+          if not match:
+              raise SystemExit("Could not determine upstream minimum iOS version.")
+
+          minimum = match.group(1)
+          print(f"Upstream minimum iOS version: {minimum}")
+          if tuple(map(int, minimum.split("."))) > (15, 0):
+              raise SystemExit(
+                  f"Upstream requires iOS {minimum}; this is newer than NYAGRAM's iOS 15 target."
+              )
+
+          if not readme.is_file():
+              raise SystemExit("Upstream compilation guide is missing.")
+
+          print("Upstream source and iOS 15 deployment target check passed.")
+          print("This job verifies source availability only; it does not build an IPA.")
+          PY
+
+      - name: Show pinned upstream revision
+        run: git -C upstream/Telegram-iOS rev-parse HEAD
