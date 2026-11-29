@@ -1,38 +1,50 @@
 # NYAGRAM
 
-An experimental Telegram iOS fork concept with a Material You-inspired Mint interface.
+An unofficial Telegram iOS client project with a Material You-inspired Mint interface.
 
-> **Project status:** bootstrap stage. This repository is not yet a fork and does not contain Telegram's iOS source code. Upstream integration and iOS 15 compatibility are pending verification.
-
-## Product direction
+## Project direction
 
 - **Name:** NYAGRAM
-- **Platform target:** iPhone 7 / iOS 15 (compatibility is a goal, not yet verified)
-- **Visual language:** Material You-inspired
-- **Accent palette:** Mint
-- **Primary navigation:** Bottom navigation
+- **Target device:** iPhone 7
+- **Target OS:** iOS 15 (compatibility target; device testing is still required)
+- **Visual style:** Material You-inspired Mint
+- **Navigation:** Bottom navigation
 
-## Planned interface
+## Repository layout
 
-- Chats
-- Contacts
-- Calls
-- Settings
-- Light and dark appearance
-- Rounded surfaces, tonal color roles, and accessible contrast
+- `upstream/Telegram-iOS` — pinned Git submodule pointing to the official Telegram iOS source.
+- `NYAGRAM/Design/NYAGRAMPalette.swift` — adaptive Mint color roles for UIKit.
+- `config/nyagram.json` — product and design metadata.
+- `.github/workflows/ci.yml` — validates project metadata.
+- `.github/workflows/upstream-check.yml` — checks out the upstream submodule and verifies its declared minimum iOS version.
+
+Clone with submodules enabled:
+
+```sh
+git clone --recurse-submodules https://github.com/x1aom1watchs4/NYAGRAM.git
+```
+
+If you already cloned the repository without submodules:
+
+```sh
+git submodule update --init --recursive
+```
 
 ## Build status
 
-The current GitHub Actions workflow validates project metadata only. It does **not** build an IPA yet.
+The upstream source is pinned as a Git submodule so its history and license notices remain intact. NYAGRAM-specific UI code is kept separate while the integration is developed.
 
-The upstream Telegram iOS project uses its own build system and dependencies. Before adding an IPA workflow, we must import the upstream source, inspect its current build instructions, verify the minimum supported iOS version, and identify the correct app target and signing requirements.
+GitHub Actions currently validates metadata and checks that the pinned upstream source is available. These workflows do **not** yet compile the app or produce an IPA.
 
-## Upstream
+The upstream project uses Bazel through `build-system/Make/Make.py`, along with its own dependencies and configuration. Before producing an IPA, the project must integrate the NYAGRAM palette into the real Telegram UI, verify the target's deployment settings, configure a distinct app identity, and provide appropriate signing configuration.
 
-- Telegram iOS: https://github.com/TelegramMessenger/Telegram-iOS
+## Upstream and licensing
 
-NYAGRAM is an unofficial community project and is not affiliated with Telegram. Preserve upstream copyright and license notices and comply with the applicable license when modifying or distributing source code.
+- Official source: https://github.com/TelegramMessenger/Telegram-iOS
+- Follow the upstream repository's compilation guidance and security requirements.
+- Preserve copyright and license notices. Publish corresponding source code and comply with the applicable GPL license when distributing modified builds.
+- NYAGRAM is unofficial and is not affiliated with Telegram. It must use its own name and branding, not Telegram's standard app logo.
 
-## Development
+## API configuration
 
-Project design metadata lives in `config/nyagram.json`. The CI workflow checks that this file remains valid and contains the expected product settings.
+A separate Telegram API ID and hash are required for an independently configured client. Do not commit credentials, signing certificates, provisioning profiles, or private keys. Use repository secrets for CI-only credentials.
