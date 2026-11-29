@@ -69,14 +69,13 @@ def main() -> None:
 
     tab_source = TAB_BAR.read_text(encoding="utf-8")
     selected_anchor = "component.theme.rootController.tabBar.selectedTextColor : unselectedColor"
+    selected_replacement = "tabBarSelectedItemColor(theme: component.theme) : unselectedColor"
     if selected_anchor in tab_source:
-        tab_source = tab_source.replace(
-            selected_anchor,
-            "tabBarSelectedItemColor(theme: component.theme) : unselectedColor",
-            1,
-        )
+        tab_source = tab_source.replace(selected_anchor, selected_replacement, 1)
         TAB_BAR.write_text(tab_source, encoding="utf-8")
         print("Applied NYAGRAM selected-tab accent.")
+    elif selected_replacement not in tab_source:
+        raise SystemExit("Could not locate the selected bottom-tab tint expression.")
 
 if __name__ == "__main__":
     main()
