@@ -27,6 +27,21 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Correct Intel Bazel checksum from official release metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("upstream/Telegram-iOS/versions.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          version, _ = data["bazel"].split(":", 1)
+          if version != "9.2.0":
+              raise SystemExit(f"Unexpected Bazel version: {version}")
+          # SHA-256 published by bazelbuild/bazel for the 9.2.0 darwin-x86_64 asset.
+          data["bazel"] = version + ":14c9bcb01303b38192e0e2895051c1bcf19bf89d7e416f5aeeeb48b6b624cfbf"
+          path.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
+          PY
+
       - name: Apply NYAGRAM Mint UI patches
         run: python3 .github/scripts/apply_nyagram_theme.py
 
@@ -69,7 +84,7 @@ jobs:
         run: |
           python3 build-system/Make/Make.py --overrideXcodeVersion \
             --cacheDir="$HOME/nyagram-bazel-cache" build \
-            --configurationPath=nyagram-ci-configuration.json \
+            --configurationPath=../../nyagram-ci-configuration.json \
             --configuration=debug_sim_arm64 \
             --xcodeManagedCodesigning \
             --disableProvisioningProfiles
