@@ -38,7 +38,7 @@ jobs:
               raise SystemExit("Telegram upstream source is missing. Check the submodule pointer.")
 
           text = build_file.read_text(encoding="utf-8")
-          match = re.search(r'minimum_os_version\\s*=\\s*"([^"]+)"', text)
+          match = re.search(r'minimum_os_version\s*=\s*"([^"]+)"', text)
           if not match:
               raise SystemExit("Could not determine upstream minimum iOS version.")
 
