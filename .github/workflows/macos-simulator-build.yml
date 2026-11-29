@@ -12,9 +12,8 @@ permissions:
 jobs:
   simulator-build:
     name: Generate project and compile iOS Simulator target
-    # GitHub's currently supported standard macOS labels include macos-15-intel.
-    # macos-14 is no longer listed as an available hosted runner.
-    runs-on: macos-15-intel
+    # Xcode 26 is required because the upstream app icon uses the Icon Composer .icon format.
+    runs-on: macos-26-intel
     steps:
       - name: Check out NYAGRAM with Telegram submodule
         uses: actions/checkout@v4
