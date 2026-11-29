@@ -61,6 +61,7 @@ jobs:
           python3 build-system/Make/Make.py --overrideXcodeVersion \
             --cacheDir="$HOME/nyagram-bazel-cache" generateProject \
             --configurationPath=../../nyagram-ci-configuration.json \
+            --xcodeManagedCodesigning \
             --disableProvisioningProfiles
 
       - name: Compile arm64 iOS Simulator target
@@ -70,6 +71,7 @@ jobs:
             --cacheDir="$HOME/nyagram-bazel-cache" build \
             --configurationPath=nyagram-ci-configuration.json \
             --configuration=debug_sim_arm64 \
+            --xcodeManagedCodesigning \
             --disableProvisioningProfiles
 
       - name: Remove temporary build configuration
