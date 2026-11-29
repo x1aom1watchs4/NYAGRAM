@@ -73,11 +73,11 @@ jobs:
 
           make = Path("build-system/Make/Make.py")
           source = make.read_text(encoding="utf-8")
-          marker = "    bazel_command_line.set_profile_swift(arguments.profileSwift)\\n"
-          replacement = marker + (
-              "    if arguments.configuration in ('debug_sim_arm64', 'release_sim_arm64'):\\n"
-              "        bazel_command_line.set_disable_provisioning_profiles()\\n"
-          )
+          marker = """    bazel_command_line.set_profile_swift(arguments.profileSwift)
+          """
+          replacement = marker + """    if arguments.configuration in ('debug_sim_arm64', 'release_sim_arm64'):
+                  bazel_command_line.set_disable_provisioning_profiles()
+          """
           if source.count(marker) != 1:
               raise SystemExit("Unexpected Make.py structure; refusing to patch")
           make.write_text(source.replace(marker, replacement), encoding="utf-8")
